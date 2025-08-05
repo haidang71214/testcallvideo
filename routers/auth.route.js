@@ -14,6 +14,7 @@ import { middlewareTokenAsyncKey } from "../config/jwt.js";
 import { uploadCloud } from "../config/uploadCloud.js";
 import passport from "passport";
 import { createTokenAsyncKey } from "../config/jwt.js";
+import { FE } from "../index.js";
 
 const authRouter = express.Router();
 authRouter.post("/register", register); // đăng kí
@@ -47,7 +48,7 @@ authRouter.get(
       email: req.user.email,
     });
     res.redirect(
-      `http://localhost:5173/login-success?token=${token}&id=${
+      `${FE}/login-success?token=${token}&id=${
         req.user._id
       }&userName=${encodeURIComponent(req.user.userName)}&role=${
         req.user.role

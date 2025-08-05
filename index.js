@@ -87,13 +87,13 @@ app.use(logger("dev"));
 app.use(json());
 app.use(urlencoded({ extended: false }));
 
-
+export const FE = "https://testcallvideofe.onrender.com"
 app.use(
   cors({
     origin: (origin, callback) => {
       const allowedOrigins = [
         "http://localhost:5173",
-        "https://testcallvideofe.onrender.com",
+        `${FE}`,
       ];
       if (!origin || allowedOrigins.includes(origin)) {
         callback(null, true);
