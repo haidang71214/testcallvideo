@@ -56,7 +56,9 @@ app.use(
     secret: process.env.SESSION_SECRET || "your-secret-key",
     resave: false,
     saveUninitialized: false,
-    cookie: { secure: true },
+cookie: {
+  secure: process.env.NODE_ENV === "production", // chỉ dùng secure khi production
+},
   })
 );
 
@@ -91,7 +93,7 @@ app.use(
     origin: (origin, callback) => {
       const allowedOrigins = [
         "http://localhost:5173",
-        "https://your-production-url.com",
+        "https://testcallvideofe.onrender.com",
       ];
       if (!origin || allowedOrigins.includes(origin)) {
         callback(null, true);
